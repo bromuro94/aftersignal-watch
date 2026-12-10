@@ -1,0 +1,65 @@
+:root{
+  --bg:#0b0e14; --card:#121826; --card2:#171f33; --border:#232c45;
+  --text:#e8ecf6; --muted:#8b96b5; --accent:#22d3ee; --accent2:#a78bfa;
+  --green:#34d399; --red:#f87171; --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#16233f 0,var(--bg) 55%);color:var(--text)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{font-size:34px;color:var(--accent)}
+h1{margin:0;font-size:26px} h1 span{color:var(--accent)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.wallet-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wallet-status{color:var(--muted);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 10px}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.grid.stats{grid-template-columns:repeat(4,1fr)}
+.grid.two{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.grid.stats{grid-template-columns:repeat(2,1fr)}.grid.two{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid .card{margin-bottom:0}
+.card h2{margin:0 0 14px;font-size:18px}
+.tag{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:2px 8px;vertical-align:middle}
+.stat label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:30px;font-weight:700;margin:6px 0 2px}
+.big.small{font-size:20px;padding-top:6px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px}
+.sub{color:var(--muted);font-size:13px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;align-items:center}
+.inline{color:var(--muted);font-size:13px}
+input{background:#0d1322;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 10px;font-size:14px}
+input[type=number]{width:80px}
+.btn{background:#1c2742;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 14px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(90deg,#0891b2,#7c3aed);border:none;font-weight:600}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px 8px;border-bottom:1px solid var(--border)}
+td{padding:10px 8px;border-bottom:1px solid #1b2338;vertical-align:middle}
+.asset{display:flex;gap:10px;align-items:center}
+.asset img{width:26px;height:26px;border-radius:50%}
+.asset b{display:block}
+.asset small{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.pos{color:var(--green)} .neg{color:var(--red)} .muted{color:var(--muted)}
+.pill{border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
+.pill.pos{background:rgba(52,211,153,.14)} .pill.neg{background:rgba(248,113,113,.14)}
+.pill.warn{background:rgba(251,191,36,.16);color:var(--amber)}
+.holding{width:90px}.ref{width:110px}
+.footnote{color:var(--muted);font-size:12.5px;line-height:1.55}
+form label{display:block;margin-bottom:12px;color:var(--muted);font-size:13px}
+form input{width:100%;margin-top:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.log{margin-top:14px;font-size:13px}
+.log div{background:#0d1322;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;word-break:break-all}
+.log a{color:var(--accent)}
+.alert{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde68a;border-radius:9px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.steps{line-height:1.65;padding-left:20px}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.links a{color:var(--accent);text-decoration:none;font-size:14px}
+.links a:hover{text-decoration:underline}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:22px}
+code{color:var(--accent2)}

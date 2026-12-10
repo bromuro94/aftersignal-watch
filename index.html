@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfterSignal Watch — Tokenized-Stock Inheritance Monitor on Solana</title>
+<meta name="description" content="Track tokenized stocks on Solana with CoinGecko data, watch premium/discount vs the underlying, and keep your inheritance switch alive with on-chain heartbeats.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">◉</div>
+    <div>
+      <h1>AfterSignal <span>Watch</span></h1>
+      <p>Tokenized-stock inheritance monitor · Solana × CoinGecko</p>
+    </div>
+  </div>
+  <div class="wallet-box">
+    <div id="walletStatus" class="wallet-status">Wallet not connected</div>
+    <button id="connectBtn" class="btn primary">Connect Phantom</button>
+    <button id="airdropBtn" class="btn ghost" disabled>Devnet airdrop 1 SOL</button>
+  </div>
+</header>
+
+<main>
+  <section class="grid stats">
+    <div class="card stat">
+      <label>Vault value (tracked holdings)</label>
+      <div id="vaultValue" class="big">—</div>
+      <div id="vaultChange" class="sub">Add holdings below</div>
+    </div>
+    <div class="card stat">
+      <label>Weighted premium vs underlying</label>
+      <div id="avgPremium" class="big">—</div>
+      <div class="sub">Tokenized price vs reference you set</div>
+    </div>
+    <div class="card stat">
+      <label>Inheritance deadline</label>
+      <div id="countdown" class="big mono">—</div>
+      <div id="deadlineInfo" class="sub">Set beneficiary + inactivity period</div>
+    </div>
+    <div class="card stat">
+      <label>Data source</label>
+      <div id="dataSource" class="big small">CoinGecko API</div>
+      <div id="lastUpdated" class="sub">Loading…</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Tokenized stocks on Solana <span class="tag">xStocks · Backed</span></h2>
+      <div class="actions">
+        <label class="inline">Alert threshold
+          <input id="alertThreshold" type="number" value="3" min="0.1" step="0.1"> %
+        </label>
+        <button id="refreshBtn" class="btn">↻ Refresh prices</button>
+      </div>
+    </div>
+    <div id="alerts"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th><th>Tokenized price</th><th>24h</th><th>7d trend</th>
+            <th>Underlying ref. ($)</th><th>Premium / discount</th>
+            <th>Your holding</th><th>Value</th><th>24h volume</th>
+          </tr>
+        </thead>
+        <tbody id="assetRows"><tr><td colspan="9" class="muted">Loading CoinGecko market data…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="footnote">Prices, 24h change, volume and sparklines: <strong>CoinGecko API</strong> (<code>/coins/markets</code>, tokenized-stock IDs verified live). Underlying reference is editable — set it to the latest NYSE/Nasdaq close to measure the real premium. Holdings are stored locally in your browser.</p>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Inheritance watch</h2>
+      <form id="vaultForm">
+        <label>Beneficiary (Solana address)
+          <input id="beneficiary" type="text" placeholder="e.g. 7xKz… (devnet address)" autocomplete="off">
+        </label>
+        <label>Inactivity period (days)
+          <input id="inactivityDays" type="number" value="90" min="1" max="3650">
+        </label>
+        <label>Vault note (goes into the on-chain heartbeat memo)
+          <input id="vaultNote" type="text" value="AfterSignal inheritance vault" maxlength="80">
+        </label>
+        <div class="row">
+          <button type="submit" class="btn">Save vault config</button>
+          <button type="button" id="heartbeatBtn" class="btn primary" disabled>♥ Send heartbeat on Solana devnet</button>
+        </div>
+      </form>
+      <p class="footnote">A heartbeat is a real Solana devnet transaction carrying a Memo-program instruction with your vault config hash, beneficiary and deadline. It proves liveness on-chain — the same signal the AfterSignal vault uses on Base, here anchored on Solana. No funds move.</p>
+      <div id="heartbeatLog" class="log"></div>
+    </div>
+
+    <div class="card">
+      <h2>How it fits together</h2>
+      <ol class="steps">
+        <li><strong>Watch</strong> — CoinGecko tracks your tokenized stocks (NVDAx, AAPLx, TSLAx…) trading on Solana, with premium/discount alerts vs the underlying shares.</li>
+        <li><strong>Heartbeat</strong> — while you're active, you sign periodic heartbeats on Solana. Each one resets the inactivity countdown.</li>
+        <li><strong>Inherit</strong> — if the countdown ever expires, your beneficiary is the recorded heir. The production AfterSignal vault (live on Base Sepolia + Reactive Network) executes the release automatically; this Watch app is the Solana + CoinGecko monitoring layer built for Long Tail.</li>
+      </ol>
+      <div class="links">
+        <a href="https://github.com/bromuro94/aftersignal" target="_blank" rel="noopener">AfterSignal vault repo (Base × Reactive)</a>
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>
+        <a href="https://explorer.solana.com/?cluster=devnet" target="_blank" rel="noopener">Solana devnet explorer</a>
+      </div>
+      <p class="footnote">Data by <strong>CoinGecko</strong>. Not financial advice. Tokenized stocks can trade at a premium/discount and carry issuer and liquidity risk — that's exactly what this dashboard makes visible.</p>
+    </div>
+  </section>
+</main>
+
+<footer>AfterSignal Watch · Built for Long Tail: Trading &amp; Financial Markets with CoinGecko Data (Superteam Earn) · Prices by CoinGecko · Heartbeats on Solana devnet</footer>
+
+<script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
